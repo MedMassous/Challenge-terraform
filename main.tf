@@ -6,7 +6,7 @@ resource "aws_s3_object" "challenge" {
   
 }
 resource "aws_vpc" "challenge_vpc" {
-  cidr_block = " 10.0.0.0/16"
+  cidr_block = "10.0.0.0/16"
   tags = {
     Name = "challenge_vpc"
   } 
