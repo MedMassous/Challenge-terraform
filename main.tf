@@ -23,3 +23,10 @@ resource "aws_subnet" "mouhib_subnet" {
     Owner = "Mouhib Hamzaoui"
   }
 }
+resource "aws_internet_gateway" "sfaxi_igw" {
+  vpc_id = aws_vpc.challenge_vpc.id
+
+  tags = {
+    Name = "sfaxi_igw"
+  }
+}
