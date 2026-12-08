@@ -5,3 +5,6 @@ output "object_key" {
 output "object_bucket" {
     value = aws_s3_object.challenge.bucket
 }
+output "mouhib_subnet_id" {
+  value = aws_subnet.mouhib_subnet.id
+}
