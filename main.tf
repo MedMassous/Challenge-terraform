@@ -30,3 +30,32 @@ resource "aws_internet_gateway" "sfaxi_igw" {
     Name = "sfaxi_igw"
   }
 }
+
+# Adam's addition: security group inside the challenge VPC
+resource "aws_security_group" "adam_sg" {
+  name        = "adam_sg"
+  description = "Security group added by Adam for the Terraform challenge"
+  vpc_id      = aws_vpc.challenge_vpc.id
+
+  tags = {
+    Name  = "adam_sg"
+    Owner = "Adam"
+  }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "adam_allow_http" {
+  security_group_id = aws_security_group.adam_sg.id
+  description       = "Allow HTTP inbound traffic"
+  cidr_ipv4         = "0.0.0.0/0"
+  from_port         = 80
+  ip_protocol       = "tcp"
+  to_port           = 80
+}
+
+resource "aws_vpc_security_group_egress_rule" "adam_allow_all_egress" {
+  security_group_id = aws_security_group.adam_sg.id
+  description       = "Allow all outbound traffic"
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}
+
